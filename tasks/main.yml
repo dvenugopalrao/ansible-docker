@@ -1,0 +1,15 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for httpd
+- name: Install Apache httpd web server using builtin apt
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+    update_cache: yes
+- name: copy index.html to web server
+  ansible.builtin.copy:
+    src: files/index.html
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: '0644'
